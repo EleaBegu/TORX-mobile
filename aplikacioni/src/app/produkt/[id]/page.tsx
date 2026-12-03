@@ -16,7 +16,12 @@ interface Props {
 
 const detajetEProduktit: Record<string, string[]> = {
   "1": ["Torx T25", "Çelik S2", "Për punë me precizion të lartë"],
-  "2": ["20 copë", "M6 × 20 mm", "Çelik i galvanizuar"],
+  "2": [
+    "Set me 20 shraufa Torx, madhësia M6 dhe gjatësia 20 mm",
+    "Çelik i galvanizuar që ofron mbrojtje ndaj korrozionit",
+    "Për fiksimin dhe montimin e pjesëve të ndryshme",
+    "Koka Torx mundëson shtrëngim më të mirë me bitin përkatës",
+  ],
   "3": ["Torx T30", "Majë magnetike", "Çelik S2", "Për kaçavida elektrike dhe me bateri"],
   "4": [
     "Set me 32 bit Torx",
