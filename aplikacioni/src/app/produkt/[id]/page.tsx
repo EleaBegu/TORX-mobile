@@ -40,7 +40,12 @@ const detajetEProduktit: Record<string, string[]> = {
     "Përdoret kryesisht me kaçavida për montime dhe punime mekanike e ndërtimore",
     "32 pjesë në një komplet",
   ],
-  "5": ["100 copë", "M5 × 16 mm", "Çelik i galvanizuar"],
+  "5": [
+    "Pako me 100 vida Torx, madhësia M5 dhe gjatësia 16 mm",
+    "Çelik i galvanizuar që ndihmon në mbrojtjen nga ndryshku",
+    "Për bashkimin dhe fiksimin e pjesëve të ndryshme",
+    "Pakoja me 100 copë është praktike për punë që kërkojnë sasi më të mëdha",
+  ],
   "6": ["Torx T20", "Formë L"],
   "7": ["Ngjyrë e bardhë", "Për hapjen dhe mbylljen e derës së ballkonit"],
   "8": [
