@@ -49,9 +49,9 @@ export async function lexoProduktet(): Promise<Produkt[]> {
       WHEN '7' THEN 7
       WHEN '8' THEN 8
       WHEN '9' THEN 9
-      WHEN '12' THEN 10
-      WHEN '10' THEN 11
-      WHEN '11' THEN 12
+      WHEN '10' THEN 10
+      WHEN '11' THEN 11
+      WHEN '12' THEN 12
       ELSE 1000
     END, id
   `;
