@@ -52,7 +52,12 @@ const detajetEProduktit: Record<string, string[]> = {
     "Forma L mundëson përdorim më të lehtë dhe kapje më të mirë",
     "Vegël praktike për punime montimi dhe mekanike",
   ],
-  "7": ["Ngjyrë e bardhë", "Për hapjen dhe mbylljen e derës së ballkonit"],
+  "7": [
+    "Dorezë e bardhë për dyer ballkoni",
+    "Mundëson hapjen dhe mbylljen e derës",
+    "Dizajn i thjeshtë që përshtatet me dyer PVC",
+    "Mund të përdoret si zëvendësim për dorezat e vjetra ose të dëmtuara",
+  ],
   "8": [
     "Shkumë montimi me bazë poliuretani (PU)",
     "Përdoret në punime ndërtimore dhe montimi",
