@@ -7,17 +7,21 @@ export interface Produkt {
   cmimi: number;
   sasiaStoqit: number;
   kategoria: string;
+  fotoUrl: string | null;
 }
 
 export function mapProdukt(row: Record<string, unknown>): Produkt {
   const cmimi = Number(row.cmimi);
   const sasiaStoqit = Number(row.sasiaStoqit);
+  const fotoUrlValue = row.fotoUrl;
+  const fotoUrl = typeof fotoUrlValue === "string" ? fotoUrlValue : null;
 
   if (
     typeof row.id !== "string" ||
     typeof row.emri !== "string" ||
     typeof row.pershkrimi !== "string" ||
     typeof row.kategoria !== "string" ||
+    (fotoUrlValue !== null && typeof fotoUrlValue !== "string") ||
     !Number.isFinite(cmimi) ||
     !Number.isInteger(sasiaStoqit)
   ) {
@@ -31,13 +35,15 @@ export function mapProdukt(row: Record<string, unknown>): Produkt {
     cmimi,
     sasiaStoqit,
     kategoria: row.kategoria,
+    fotoUrl,
   };
 }
 
 export async function lexoProduktet(): Promise<Produkt[]> {
   const sql = getSql();
   const rows: Record<string, unknown>[] = await sql`
-    SELECT id, emri, pershkrimi, cmimi, sasiastoqit AS "sasiaStoqit", kategoria
+    SELECT id, emri, pershkrimi, cmimi, sasiastoqit AS "sasiaStoqit", kategoria,
+           foto_url AS "fotoUrl"
     FROM produkte
     ORDER BY
       CASE WHEN id ~ '^[0-9]+$' THEN 0 ELSE 1 END,
@@ -52,7 +58,8 @@ export async function lexoProduktet(): Promise<Produkt[]> {
 export async function gjejProduktin(id: string): Promise<Produkt | null> {
   const sql = getSql();
   const rows: Record<string, unknown>[] = await sql`
-    SELECT id, emri, pershkrimi, cmimi, sasiastoqit AS "sasiaStoqit", kategoria
+    SELECT id, emri, pershkrimi, cmimi, sasiastoqit AS "sasiaStoqit", kategoria,
+           foto_url AS "fotoUrl"
     FROM produkte
     WHERE id = ${id}
     LIMIT 1
@@ -69,6 +76,7 @@ export const PRODUKTET: Produkt[] = [
     cmimi: 5.90,
     sasiaStoqit: 28,
     kategoria: "Vegla Dore",
+    fotoUrl: null,
   },
   {
     id: "2",
@@ -77,6 +85,7 @@ export const PRODUKTET: Produkt[] = [
     cmimi: 10.50,
     sasiaStoqit: 34,
     kategoria: "Lidhëse & Shraufa",
+    fotoUrl: null,
   },
   {
     id: "3",
@@ -85,6 +94,7 @@ export const PRODUKTET: Produkt[] = [
     cmimi: 3.20,
     sasiaStoqit: 22,
     kategoria: "Pajisje Elektrike",
+    fotoUrl: null,
   },
   {
     id: "4",
@@ -93,6 +103,7 @@ export const PRODUKTET: Produkt[] = [
     cmimi: 14.90,
     sasiaStoqit: 16,
     kategoria: "Vegla Dore",
+    fotoUrl: null,
   },
   {
     id: "5",
@@ -101,6 +112,7 @@ export const PRODUKTET: Produkt[] = [
     cmimi: 7.90,
     sasiaStoqit: 40,
     kategoria: "Lidhëse & Shraufa",
+    fotoUrl: null,
   },
   {
     id: "6",
@@ -109,6 +121,7 @@ export const PRODUKTET: Produkt[] = [
     cmimi: 5.80,
     sasiaStoqit: 26,
     kategoria: "Vegla Dore",
+    fotoUrl: null,
   },
   {
     id: "7",
@@ -117,6 +130,7 @@ export const PRODUKTET: Produkt[] = [
     cmimi: 4.50,
     sasiaStoqit: 20,
     kategoria: "Aksesorë për Dritare",
+    fotoUrl: null,
   },
   {
     id: "8",
@@ -125,6 +139,7 @@ export const PRODUKTET: Produkt[] = [
     cmimi: 6.50,
     sasiaStoqit: 12,
     kategoria: "Materiale Montimi",
+    fotoUrl: null,
   },
   {
     id: "9",
@@ -133,5 +148,6 @@ export const PRODUKTET: Produkt[] = [
     cmimi: 18.00,
     sasiaStoqit: 5,
     kategoria: "Pajisje për Montim",
+    fotoUrl: null,
   },
 ];

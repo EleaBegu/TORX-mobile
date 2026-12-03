@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { profiliIm } from "@/lib/lejet";
 import { lexoProduktet, type Produkt } from "@/lib/produkte";
-import { ruajStokun, shtoProduktNeKatalog } from "./actions";
+import { ruajStokun } from "./actions";
 import AuthStatus from "@/components/AuthStatus";
+import ShtoProduktForm from "@/components/ShtoProduktForm";
 
 export const dynamic = "force-dynamic";
 
@@ -100,33 +101,7 @@ export default async function PanelPage({ searchParams }: Props) {
         <>
           <section aria-labelledby="add-product-title" style={{ marginBottom: "24px", border: "1px solid #d4d4d8", borderRadius: "12px", padding: "16px", background: "#fff" }}>
             <h2 id="add-product-title" style={{ marginTop: 0 }}>Shto produkt të ri</h2>
-            <form action={shtoProduktNeKatalog} style={{ display: "grid", gap: "12px" }}>
-              <label>
-                Emri i produktit
-                <input name="emri" type="text" maxLength={120} required style={{ display: "block", width: "100%", marginTop: "4px", padding: "8px" }} />
-              </label>
-              <label>
-                Kategoria
-                <input name="kategoria" type="text" maxLength={80} required style={{ display: "block", width: "100%", marginTop: "4px", padding: "8px" }} />
-              </label>
-              <label>
-                Përshkrimi
-                <textarea name="pershkrimi" maxLength={1000} rows={3} required style={{ display: "block", width: "100%", marginTop: "4px", padding: "8px" }} />
-              </label>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
-                <label>
-                  Çmimi (€)
-                  <input name="cmimi" type="text" inputMode="decimal" placeholder="p.sh. 12.50" maxLength={11} required style={{ display: "block", width: "140px", marginTop: "4px", padding: "8px" }} />
-                </label>
-                <label>
-                  Sasia fillestare
-                  <input name="sasiaStoqit" type="number" min="0" max="999999" step="1" required style={{ display: "block", width: "140px", marginTop: "4px", padding: "8px" }} />
-                </label>
-              </div>
-              <button type="submit" style={{ justifySelf: "start", padding: "10px 16px", cursor: "pointer" }}>
-                Shto produktin
-              </button>
-            </form>
+            <ShtoProduktForm />
           </section>
           <section aria-label="Ndrysho stokun e produkteve" style={{ display: "grid", gap: "16px" }}>
             {gabimProduktesh ? (

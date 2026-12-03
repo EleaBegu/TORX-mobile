@@ -65,7 +65,9 @@ const pershkrimeTeShkurtra: Record<string, string> = {
 
 export default function KartaProduktit({ produkt }: Props) {
   const kaStok = produkt.sasiaStoqit > 0;
-  const foto = fototProdukteve[produkt.id];
+  const foto = produkt.fotoUrl
+    ? { src: produkt.fotoUrl, alt: `Foto e ${produkt.emri}` }
+    : fototProdukteve[produkt.id];
   const pershkrimi = pershkrimeTeShkurtra[produkt.id] ?? produkt.pershkrimi;
 
   return (
@@ -82,7 +84,7 @@ export default function KartaProduktit({ produkt }: Props) {
           <span className={styles.statusDot} aria-hidden="true" />
           {kaStok ? "Në stok" : "Jashtë stokut"}
         </span>
-        <span className={styles.photoCaption}>Pamje ilustruese</span>
+        <span className={styles.photoCaption}>{produkt.fotoUrl ? "Foto e produktit" : "Pamje ilustruese"}</span>
       </div>
 
       <div className={styles.cardContent}>

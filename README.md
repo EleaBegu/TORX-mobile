@@ -35,8 +35,10 @@ Ky projekt është katalog i pajisjeve Torx, prandaj Java 5 përshtatet për të
    UPDATE produkte SET menaxher_id = 'ID_GITHUB' WHERE menaxher_id IS NULL;
    ```
 
-4. Rifresko **Paneli**. Menaxheri mund të shtojë produkte të reja dhe të ndryshojë stokun e produkteve që i janë caktuar. Kontrolli i sesionit dhe rolit bëhet në server; produkti i ri caktohet automatikisht te menaxheri që e krijon.
-5. Për produkt të ri, plotëso emrin, kategorinë, përshkrimin, çmimin dhe stokun fillestar në panel. ID-ja krijohet automatikisht. Ngarkimi i fotografisë nuk mbështetet ende; produkti shfaqet me fotografinë rezervë derisa t'i shtohet një fotografi në kod.
+4. Ekzekuto `aplikacioni/schema-product-foto.sql` në Neon SQL Editor për kolonën opsionale të URL-së së fotos.
+5. Në Vercel, krijo një Blob store për projektin dhe lidhe me Production; sigurohu që `BLOB_READ_WRITE_TOKEN` të jetë i disponueshëm. Për zhvillim lokal, vendose tokenin vetëm në `aplikacioni/.env.local`; mos e publiko.
+6. Rifresko **Paneli**. Menaxheri mund të shtojë produkte të reja dhe të ndryshojë stokun e produkteve që i janë caktuar. Kontrolli i sesionit dhe rolit bëhet në server; produkti i ri caktohet automatikisht te menaxheri që e krijon.
+7. Për produkt të ri, plotëso emrin, kategorinë, përshkrimin, çmimin dhe stokun fillestar; fotografia është opsionale. Fotot JPG, PNG dhe WebP deri në 4 MB ngarkohen në Vercel Blob. Përdor vetëm imazhe që ke të drejtë t'i publikuash. ID-ja krijohet automatikisht.
 
 ## Produkte shtesë
 

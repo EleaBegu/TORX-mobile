@@ -114,6 +114,13 @@ export default async function ProduktDetajetPage({ params }: Props) {
         <h1 style={{ fontSize: "22px", margin: "8px 0", color: "#111827" }}>
           {produkt.emri}
         </h1>
+        {produkt.fotoUrl && (
+          <img
+            src={produkt.fotoUrl}
+            alt={`Foto e ${produkt.emri}`}
+            style={{ display: "block", width: "100%", maxHeight: "280px", objectFit: "contain", margin: "12px 0" }}
+          />
+        )}
         <p style={{ color: "#4b5563", lineHeight: "1.5" }}>
           {produkt.pershkrimi}
         </p>

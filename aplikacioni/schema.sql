@@ -4,7 +4,8 @@ CREATE TABLE IF NOT EXISTS produkte (
   kategoria TEXT NOT NULL,
   pershkrimi TEXT NOT NULL,
   cmimi NUMERIC NOT NULL CHECK (cmimi >= 0),
-  sasiaStoqit INTEGER NOT NULL CHECK (sasiaStoqit >= 0)
+  sasiaStoqit INTEGER NOT NULL CHECK (sasiaStoqit >= 0),
+  foto_url TEXT
 );
 
 INSERT INTO produkte (id, emri, kategoria, pershkrimi, cmimi, sasiaStoqit)

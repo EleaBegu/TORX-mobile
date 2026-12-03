@@ -1,0 +1,2 @@
+ALTER TABLE produkte
+  ADD COLUMN IF NOT EXISTS foto_url TEXT;
