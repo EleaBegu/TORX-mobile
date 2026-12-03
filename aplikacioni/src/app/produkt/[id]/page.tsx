@@ -168,7 +168,7 @@ export default async function ProduktDetajetPage({ params }: Props) {
               fontWeight: "bold"
             }}
           >
-            Shiko demonstrimin e kërkesës
+            Telefono për porosi
           </Link>
         ) : (
           <button
