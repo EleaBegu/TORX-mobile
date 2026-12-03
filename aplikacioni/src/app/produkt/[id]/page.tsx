@@ -74,11 +74,11 @@ const detajetEProduktit: Record<string, string[]> = {
     "Dorezë prej druri me dizajn ergonomik, për mbajtje më të lehtë dhe kontroll më të mirë gjatë lyerjes",
   ],
   "11": [
-    "Skallper TORX",
-    "Teh çeliku",
-    "Për heqjen e bojës, silikonit dhe materialeve të mbetura",
-    "Dorezë ergonomike",
-    "Përmasa e shënuar në emër është 75 mm; lloji i përmasës nuk specifikohet në katalog",
+    "Skallper profesional TORX me gjerësi 75 mm",
+    "Përdoret për heqjen e bojës së vjetër, silikonit dhe materialeve të tjera të mbetura në sipërfaqe",
+    "Teh prej çeliku",
+    "Dorezë ergonomike për kapje më të sigurt dhe kontroll më të mirë gjatë punës",
+    "I dobishëm gjatë renovimeve dhe përgatitjes së sipërfaqeve për lyerje",
   ],
   "12": ["Doreza pune", "Kapje e mirë dhe mbrojtje për duar"],
 };
