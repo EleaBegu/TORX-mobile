@@ -80,7 +80,12 @@ const detajetEProduktit: Record<string, string[]> = {
     "Dorezë ergonomike për kapje më të sigurt dhe kontroll më të mirë gjatë punës",
     "I dobishëm gjatë renovimeve dhe përgatitjes së sipërfaqeve për lyerje",
   ],
-  "12": ["Doreza pune", "Kapje e mirë dhe mbrojtje për duar"],
+  "12": [
+    "Palë doreza pune TORX për mbrojtjen e duarve",
+    "Ofrojnë kapje të mirë për mbajtjen më të lehtë dhe më të sigurt të veglave dhe materialeve",
+    "Përdoren kryesisht në punime ndërtimore, mekanike dhe montuese",
+    "Ndihmojnë në sigurinë dhe komoditetin e punëtorëve",
+  ],
 };
 
 export default async function ProduktDetajetPage({ params }: Props) {
