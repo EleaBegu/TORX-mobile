@@ -25,7 +25,12 @@ const detajetEProduktit: Record<string, string[]> = {
   "5": ["100 copë", "M5 × 16 mm", "Çelik i galvanizuar"],
   "6": ["Torx T20", "Formë L"],
   "7": ["Ngjyrë e bardhë", "Për hapjen dhe mbylljen e derës së ballkonit"],
-  "8": ["Shkumë montimi Soudal", "Për mbushje dhe izolim gjatë punimeve"],
+  "8": [
+    "Shkumë montimi me bazë poliuretani (PU)",
+    "Përdoret në punime ndërtimore dhe montimi",
+    "Zgjerohet pas aplikimit",
+    "Ndihmon në mbushjen dhe izolimin e hapësirave",
+  ],
   "9": ["Për bartjen dhe pozicionimin e dritareve gjatë montimit"],
   "10": [
     "Gjerësi 50 mm",
