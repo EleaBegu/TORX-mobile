@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1c2438">
+    <title>TORX · Offline</title>
+    <style>
+      :root { color-scheme: light; font-family: Arial, sans-serif; color: #1e293b; background: #e8e6e1; }
+      body { max-width: 760px; margin: 0 auto; padding: 24px 16px; }
+      a { color: #2563eb; }
+      .product { margin: 12px 0; padding: 16px; border: 1px solid #d4d4d8; border-radius: 12px; background: #fff; }
+      .muted { color: #64748b; }
+      [role="alert"] { padding: 14px; border: 1px solid #fecaca; border-radius: 10px; background: #fff; color: #b91c1c; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a href="/">← Kthehu te TORX</a>
+      <h1>Katalogu i pajisjeve</h1>
+      <p id="status" role="status" aria-live="polite">Po ngarkoj kopjen e ruajtur…</p>
+      <p>Ruajtur për herë të fundit: <time id="saved">—</time></p>
+      <button id="refresh" type="button">Rifresko katalogun</button>
+      <section id="products" aria-label="Produktet"></section>
+    </main>
+    <script>
+      const status = document.getElementById("status");
+      const savedAt = document.getElementById("saved");
+      const refresh = document.getElementById("refresh");
+      const productList = document.getElementById("products");
+
+      async function loadProducts() {
+        refresh.disabled = true;
+        status.textContent = "Po kërkoj katalogun…";
+        try {
+          const response = await fetch("/api/produkte", { cache: "no-store" });
+          const data = await response.json();
+          if (!response.ok || !Array.isArray(data.products)) {
+            throw new Error(data.error || "Katalogu nuk mund të lexohet.");
+          }
+
+        productList.replaceChildren();
+
+        for (const product of data.products) {
+          const card = document.createElement("article");
+          card.className = "product";
+
+          const name = document.createElement("h2");
+          name.textContent = product.emri;
+          card.append(name);
+
+          const category = document.createElement("p");
+          category.className = "muted";
+          category.textContent = product.kategoria;
+          card.append(category);
+
+          const description = document.createElement("p");
+          description.textContent = product.pershkrimi;
+          card.append(description);
+
+          const details = document.createElement("p");
+          const price = Number(product.cmimi);
+          const stock = Number(product.sasiaStoqit);
+          details.textContent = `€${price.toFixed(2)} · ${stock} copë në depo`;
+          card.append(details);
+          productList.append(card);
+        }
+
+          const saved = response.headers.get("x-torx-saved-at");
+          savedAt.textContent = saved
+            ? new Date(saved).toLocaleString("sq-AL")
+            : "Kopja lokale nuk u rifreskua.";
+          status.textContent = response.headers.get("x-torx-source") === "cache"
+            ? "Po shfaqet kopja e fundit e ruajtur. Mund të jetë e vjetruar."
+            : "Katalogu u lexua nga serveri dhe kopja lokale u përditësua.";
+        } catch (error) {
+          console.error("Could not load the product catalog:", error);
+          status.textContent = productList.children.length
+            ? "Lidhja dështoi. Katalogu në ekran mund të jetë i vjetër."
+            : "Nuk ka kopje lokale. Hape aplikacionin me internet dhe provo përsëri.";
+          status.setAttribute("role", "alert");
+        } finally {
+          refresh.disabled = false;
+        }
+      }
+
+      refresh.addEventListener("click", loadProducts);
+      window.addEventListener("offline", () => {
+        status.textContent = "Lidhja duket e ndërprerë. Katalogu i shfaqur mund të jetë i vjetër.";
+      });
+      window.addEventListener("online", () => {
+        status.textContent = "Rrjeti u rikthye. Shtyp Rifresko katalogun.";
+      });
+      loadProducts();
+    </script>
+  </body>
+</html>

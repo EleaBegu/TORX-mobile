@@ -1,0 +1,144 @@
+import Link from "next/link";
+import { profiliIm } from "@/lib/lejet";
+import { lexoProduktet, type Produkt } from "@/lib/produkte";
+import { ruajStokun } from "./actions";
+import KerkesatMenaxherit from "@/components/KerkesatMenaxherit";
+import AuthStatus from "@/components/AuthStatus";
+
+export const dynamic = "force-dynamic";
+
+interface Props {
+  searchParams: Promise<{ m?: string }>;
+}
+
+const mesazhet: Record<string, string> = {
+  ruajtur: "Sasia në stok u ruajt.",
+  ndaluar: "Nuk ke leje të ndryshosh stokun e këtij produkti.",
+  fushe: "Kontrollo ID-në dhe sasinë e produktit.",
+  databaza: "Nuk u lidhëm me databazën. Kontrollo Neon dhe provo përsëri.",
+};
+
+export default async function PanelPage({ searchParams }: Props) {
+  const { m } = await searchParams;
+  let profil: Awaited<ReturnType<typeof profiliIm>>;
+
+  try {
+    profil = await profiliIm();
+  } catch (error) {
+    console.error("Failed to load the user profile for the stock panel:", error);
+
+    return (
+      <main
+        style={{
+          maxWidth: "760px",
+          margin: "0 auto",
+          padding: "24px 16px",
+          color: "#1e293b",
+          fontFamily: "Arial, sans-serif",
+        }}
+      >
+        <h1>Paneli i produkteve</h1>
+        <p role="alert">{mesazhet.databaza}</p>
+        <Link href="/panel">Provo përsëri</Link>
+      </main>
+    );
+  }
+
+  let produktet: Produkt[] | null = null;
+  let gabimProduktesh = false;
+
+  if (profil?.roli === "menaxher") {
+    try {
+      produktet = await lexoProduktet();
+    } catch (error) {
+      console.error("Failed to load products for the stock panel:", error);
+      gabimProduktesh = true;
+    }
+  }
+
+  return (
+    <main
+      style={{
+        maxWidth: "760px",
+        margin: "0 auto",
+        padding: "24px 16px",
+        color: "#1e293b",
+        fontFamily: "Arial, sans-serif",
+      }}
+    >
+      <Link href="/" style={{ color: "#2563eb", textDecoration: "none" }}>
+        ← Kthehu te katalogu
+      </Link>
+      <h1>Paneli i produkteve</h1>
+      <div style={{ marginBottom: "16px" }}>
+        <AuthStatus />
+      </div>
+      {profil && (
+        <>
+          <p>Hyrë si {profil.emri} ({profil.roli}).</p>
+          <p style={{ color: "#64748b", fontSize: "13px" }}>ID e GitHub: {profil.id}</p>
+        </>
+      )}
+
+      {m && (
+        <p role="status" style={{ borderRadius: "8px", background: "#f7f4ed", padding: "12px" }}>
+          {mesazhet[m] ?? "Veprimi nuk u përfundua."}
+        </p>
+      )}
+
+      {!profil ? (
+        <p>Hyr me GitHub për të hapur panelin. Katalogu i produkteve mbetet publik.</p>
+      ) : profil.roli !== "menaxher" ? (
+        <p role="status">
+          Përshëndetje, {profil.emri}. Roli yt është <strong>{profil.roli}</strong>. Vetëm menaxheri i caktuar në databazë mund të ndryshojë stokun.
+        </p>
+      ) : (
+        <>
+        <section aria-label="Ndrysho stokun e produkteve" style={{ display: "grid", gap: "16px" }}>
+          {gabimProduktesh ? (
+            <p role="alert">{mesazhet.databaza}</p>
+          ) : produktet?.map((produkt) => (
+            <form
+              key={produkt.id}
+              action={ruajStokun}
+              style={{
+                display: "flex",
+                alignItems: "end",
+                flexWrap: "wrap",
+                gap: "12px",
+                border: "1px solid #d4d4d8",
+                borderRadius: "12px",
+                padding: "16px",
+                background: "#fff",
+              }}
+            >
+              <input type="hidden" name="id" value={produkt.id} />
+              <div style={{ flex: "1 1 200px" }}>
+                <strong>{produkt.emri}</strong>
+                <div style={{ color: "#64748b", fontSize: "13px" }}>ID: {produkt.id}</div>
+              </div>
+              <label>
+                Sasia në stok
+                <input
+                  type="number"
+                  name="sasia"
+                  min="0"
+                  max="999999"
+                  step="1"
+                  defaultValue={produkt.sasiaStoqit}
+                  required
+                  style={{ display: "block", width: "120px", marginTop: "4px", padding: "8px" }}
+                />
+              </label>
+              <button type="submit" style={{ padding: "9px 14px", cursor: "pointer" }}>
+                Ruaj stokun
+              </button>
+            </form>
+          ))}
+        </section>
+        <KerkesatMenaxherit />
+        </>
+      )}
+    </main>
+  );
+}

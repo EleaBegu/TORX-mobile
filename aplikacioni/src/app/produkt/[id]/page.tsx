@@ -1,6 +1,10 @@
 import { gjejProduktin, type Produkt } from "@/lib/produkte";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import KerkeseProdukti from "@/components/KerkeseProdukti";
+import ShtoNeShporte from "@/components/ShtoNeShporte";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +28,7 @@ export default async function ProduktDetajetPage({ params }: Props) {
   if (!produkt) notFound();
 
   const kaStok = produkt.sasiaStoqit > 0;
+  const session = await getServerSession(authOptions);
 
   return (
     <main style={{ maxWidth: "480px", margin: "0 auto", padding: "16px", fontFamily: "sans-serif" }}>
@@ -53,6 +58,8 @@ export default async function ProduktDetajetPage({ params }: Props) {
           </div>
         </div>
 
+        <ShtoNeShporte produkt={produkt} />
+
         {kaStok ? (
           <Link
             href={`/produkt/${produkt.id}/kerkesa`}
@@ -67,7 +74,7 @@ export default async function ProduktDetajetPage({ params }: Props) {
               fontWeight: "bold"
             }}
           >
-            Thirr Pronarin (Rezervo)
+            Shiko demonstrimin e kërkesës
           </Link>
         ) : (
           <button
@@ -86,6 +93,10 @@ export default async function ProduktDetajetPage({ params }: Props) {
             Nuk ka në depo
           </button>
         )}
+        <KerkeseProdukti
+          produktId={produkt.id}
+          signedIn={Boolean(session?.user?.id)}
+        />
       </div>
     </main>
   );

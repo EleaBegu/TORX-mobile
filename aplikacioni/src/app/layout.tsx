@@ -1,19 +1,21 @@
 import "./globals.css";
+import type { Metadata } from "next";
+import AuthProvider from "@/components/AuthProvider";
+import CartLink from "@/components/CartLink";
+import CartProvider from "@/components/CartProvider";
 
-export const metadata = {
-  title: "Torx - Menaxhimi i Stoqit",
-  description: "Aplikacion për menaxhimin e vegllave dhe hardware",
-};
+export const metadata: Metadata = { title: "TORX" };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="sq">
-      <body style={{ margin: 0, padding: 0, backgroundColor: "#f9fafb" }}>
-        {children}
+      <body>
+        <AuthProvider>
+          <CartProvider>
+            <CartLink />
+            {children}
+          </CartProvider>
+        </AuthProvider>
       </body>
     </html>
   );

@@ -1,5 +1,8 @@
 import { lexoProduktet, type Produkt } from "@/lib/produkte";
 import KartaProduktit from "@/components/KartaProduktit";
+import { TELEFONI_POROSIVE, TELEFONI_POROSIVE_HREF } from "@/lib/kontakti";
+import Link from "next/link";
+import styles from "./HomePage.module.css";
 
 export const dynamic = "force-dynamic";
 
@@ -12,9 +15,10 @@ export default async function HomePage() {
     console.error("Failed to load products from the database:", error);
 
     return (
-      <main style={{ minHeight: "100vh", backgroundColor: "#e8e6e1", color: "#1e293b", padding: "clamp(24px, 6vw, 64px) 20px", fontFamily: "Arial, sans-serif" }}>
-        <div style={{ maxWidth: "1120px", margin: "0 auto" }}>
-          <p role="alert" style={{ border: "1px solid #fecaca", borderRadius: "16px", backgroundColor: "rgba(255, 255, 255, 0.9)", color: "#b91c1c", padding: "20px 24px", boxShadow: "0 4px 12px rgba(15, 23, 42, 0.06)" }}>
+      <main className={styles.page}>
+        <div className={styles.container}>
+          <p><Link className={styles.panelLink} href="/panel">Paneli im</Link></p>
+          <p role="alert" className={styles.error}>
             Produktet nuk mund të ngarkoheshin. Ju lutemi provoni përsëri më vonë.
           </p>
         </div>
@@ -23,30 +27,72 @@ export default async function HomePage() {
   }
 
   return (
-    <main style={{ minHeight: "100vh", backgroundColor: "#e8e6e1", color: "#1e293b", padding: "clamp(32px, 7vw, 76px) 20px", fontFamily: "Arial, sans-serif" }}>
-      <div style={{ maxWidth: "1120px", margin: "0 auto" }}>
-        <header style={{ display: "flex", alignItems: "center", gap: "18px", marginBottom: "38px", paddingBottom: "26px", borderBottom: "1px solid #d4d0c8" }}>
-          <div aria-hidden="true" style={{ display: "grid", placeItems: "center", width: "58px", height: "58px", flexShrink: 0, border: "1px solid #d6c7a8", borderRadius: "16px", backgroundColor: "#f7f4ed", boxShadow: "0 3px 10px rgba(70, 60, 40, 0.08)" }}>
-            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M16 2.75 27.5 9.4v13.2L16 29.25 4.5 22.6V9.4L16 2.75Z" stroke="#8a6732" strokeWidth="1.8" />
-              <path d="m16 8.3 2.1 4.1 4.6-.7-2.6 3.9 2.6 3.9-4.6-.7-2.1 4.1-2.1-4.1-4.6.7 2.6-3.9-2.6-3.9 4.6.7L16 8.3Z" stroke="#8a6732" strokeWidth="1.5" strokeLinejoin="round" />
-            </svg>
-          </div>
-          <div>
-            <h1 style={{ fontSize: "clamp(30px, 5vw, 40px)", lineHeight: 1.1, letterSpacing: "-0.04em", color: "#1e293b", margin: "0 0 7px", fontWeight: 800 }}>
-              Torx Hardware
-            </h1>
-            <p style={{ margin: 0, color: "#64748b", fontSize: "15px", lineHeight: 1.6 }}>
-              Katalogu i veglave dhe pajisjeve
-            </p>
-          </div>
+    <main className={styles.page}>
+      <div className={styles.container}>
+        <header className={styles.header}>
+          <Link className={styles.brand} href="/" aria-label="TORX, faqja kryesore">
+            <span className={styles.brandMark} aria-hidden="true">
+              <svg viewBox="0 0 32 32" focusable="false">
+                <path d="M4 4h24v6h-9v3h-6v-3H4z" />
+                <path d="M13 13h6v12l-3 5-3-5z" />
+                <path d="m13.5 14 5 2.5m-5 1 5 2.5m-5 1 5 2.5m-5 1 4.5 2.25" className={styles.brandThread} />
+              </svg>
+            </span>
+            <span>
+              <strong>TORX</strong>
+            </span>
+          </Link>
+          <nav className={styles.navigation} aria-label="Navigimi kryesor">
+            <a href="#produktet">Produktet</a>
+            <a href={`tel:${TELEFONI_POROSIVE_HREF}`}>Porosi: {TELEFONI_POROSIVE}</a>
+            <Link href="/panel" className={styles.accountLink}>Hyr / Paneli im</Link>
+          </nav>
         </header>
 
-        <section aria-label="Produktet" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "18px" }}>
+        <section className={styles.hero} aria-labelledby="hero-title">
+          <div className={styles.heroCopy}>
+            <span className={styles.eyebrow}>VEGLA &amp; PAJISJE PUNE</span>
+            <h1 id="hero-title">Pajisjet e duhura për çdo punë.</h1>
+            <p>Shfleto veglat dhe materialet TORX, kontrollo çmimin dhe disponueshmërinë në depo.</p>
+            <a className={styles.heroAction} href="#produktet">Shiko produktet <span aria-hidden="true">↓</span></a>
+            <span className={styles.heroNote}>Porositë bëhen në shportë ose me telefon · {TELEFONI_POROSIVE}</span>
+          </div>
+          <div className={styles.heroPhoto} role="img" aria-label="Vegla pune, pamje ilustruese">
+            <span>Për punë që kërkojnë saktësi</span>
+          </div>
+        </section>
+
+        <section className={styles.benefits} aria-label="Si funksionon faqja">
+          <div>
+            <span>01</span>
+            <strong>Shfleto produktet</strong>
+            <p>Gjej veglën që të duhet në katalog.</p>
+          </div>
+          <div>
+            <span>02</span>
+            <strong>Kontrollo disponueshmërinë</strong>
+            <p>Shiko çmimin dhe sasinë në depo.</p>
+          </div>
+          <div>
+            <span>03</span>
+            <strong>Na telefono për porosi</strong>
+            <p>Porosit nga shporta, me WhatsApp ose telefono në {TELEFONI_POROSIVE}.</p>
+          </div>
+        </section>
+
+        <section id="produktet" className={styles.products} aria-labelledby="products-title">
+          <div className={styles.sectionHeading}>
+            <div>
+              <span className={styles.eyebrow}>KATALOGU</span>
+              <h2 id="products-title">Produktet tona</h2>
+            </div>
+            <span>{produktet.length} produkte</span>
+          </div>
           {produktet.map((item) => (
             <KartaProduktit key={item.id} produkt={item} />
           ))}
         </section>
+        <footer className={styles.footer}>TORX <span>·</span> Podujevë <span>·</span> Porosi: <a href={`tel:${TELEFONI_POROSIVE_HREF}`}>{TELEFONI_POROSIVE}</a></footer>
       </div>
     </main>
   );
