@@ -35,8 +35,10 @@ const detajetEProduktit: Record<string, string[]> = {
     "Për shtrëngimin dhe lirimin e vidave Torx T30",
   ],
   "4": [
-    "Set me 32 bit Torx",
-    "Përmban madhësi të ndryshme; madhësitë e sakta nuk janë të specifikuara në katalog",
+    "Set profesional me 32 bit Torx, në madhësi të ndryshme",
+    "Për punë me lloje të ndryshme vidash",
+    "Përdoret kryesisht me kaçavida për montime dhe punime mekanike e ndërtimore",
+    "32 pjesë në një komplet",
   ],
   "5": ["100 copë", "M5 × 16 mm", "Çelik i galvanizuar"],
   "6": ["Torx T20", "Formë L"],
