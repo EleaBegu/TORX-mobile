@@ -68,9 +68,10 @@ const detajetEProduktit: Record<string, string[]> = {
     "Rrip ndihmës për bartjen dhe pozicionimin e dritareve gjatë montimit",
   ],
   "10": [
-    "Gjerësi 50 mm",
-    "Për lyerje",
-    "Fije cilësore dhe dorezë ergonomike prej druri",
+    "Brushë TORX për lyerje, me gjerësi 50 mm",
+    "Përdoret për aplikimin dhe shpërndarjen e bojës në sipërfaqe të ndryshme",
+    "Fije cilësore",
+    "Dorezë prej druri me dizajn ergonomik, për mbajtje më të lehtë dhe kontroll më të mirë gjatë lyerjes",
   ],
   "11": [
     "Skallper TORX",
