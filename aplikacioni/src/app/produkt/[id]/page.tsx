@@ -14,6 +14,34 @@ interface Props {
   }>;
 }
 
+const detajetEProduktit: Record<string, string[]> = {
+  "1": ["Torx T25", "Çelik S2", "Për punë me precizion të lartë"],
+  "2": ["20 copë", "M6 × 20 mm", "Çelik i galvanizuar"],
+  "3": ["Torx T30", "Majë magnetike", "Çelik S2", "Për kaçavida elektrike dhe me bateri"],
+  "4": [
+    "Set me 32 bit Torx",
+    "Përmban madhësi të ndryshme; madhësitë e sakta nuk janë të specifikuara në katalog",
+  ],
+  "5": ["100 copë", "M5 × 16 mm", "Çelik i galvanizuar"],
+  "6": ["Torx T20", "Formë L"],
+  "7": ["Ngjyrë e bardhë", "Për hapjen dhe mbylljen e derës së ballkonit"],
+  "8": ["Shkumë montimi Soudal", "Për mbushje dhe izolim gjatë punimeve"],
+  "9": ["Për bartjen dhe pozicionimin e dritareve gjatë montimit"],
+  "10": [
+    "Gjerësi 50 mm",
+    "Për lyerje",
+    "Fije cilësore dhe dorezë ergonomike prej druri",
+  ],
+  "11": [
+    "Skallper TORX",
+    "Teh çeliku",
+    "Për heqjen e bojës, silikonit dhe materialeve të mbetura",
+    "Dorezë ergonomike",
+    "Përmasa e shënuar në emër është 75 mm; lloji i përmasës nuk specifikohet në katalog",
+  ],
+  "12": ["Doreza pune", "Kapje e mirë dhe mbrojtje për duar"],
+};
+
 export default async function ProduktDetajetPage({ params }: Props) {
   const { id } = await params;
   let produkt: Produkt | null;
@@ -28,6 +56,7 @@ export default async function ProduktDetajetPage({ params }: Props) {
   if (!produkt) notFound();
 
   const kaStok = produkt.sasiaStoqit > 0;
+  const detajet = detajetEProduktit[produkt.id] ?? [];
   const session = await getServerSession(authOptions);
 
   return (
@@ -46,6 +75,25 @@ export default async function ProduktDetajetPage({ params }: Props) {
         <p style={{ color: "#4b5563", lineHeight: "1.5" }}>
           {produkt.pershkrimi}
         </p>
+
+        {detajet.length > 0 && (
+          <section
+            aria-labelledby="product-details-title"
+            style={{ marginTop: "20px", padding: "16px", borderRadius: "8px", backgroundColor: "#f9fafb" }}
+          >
+            <h2 id="product-details-title" style={{ margin: "0 0 10px", fontSize: "16px", color: "#111827" }}>
+              Të dhënat e produktit
+            </h2>
+            <ul style={{ margin: 0, paddingLeft: "20px", color: "#4b5563", lineHeight: "1.7" }}>
+              {detajet.map((detaj) => (
+                <li key={detaj}>{detaj}</li>
+              ))}
+            </ul>
+            <p style={{ margin: "12px 0 0", color: "#6b7280", fontSize: "12px", lineHeight: "1.5" }}>
+              Detajet bazohen në informacionin aktual të katalogut. Specifikat që nuk janë të shënuara aty nuk supozohen; për to, ju lutemi kontaktoni shitësin.
+            </p>
+          </section>
+        )}
 
         <hr style={{ margin: "16px 0", border: "none", borderTop: "1px solid #f3f4f6" }} />
 
