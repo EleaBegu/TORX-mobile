@@ -9,7 +9,7 @@ export interface Produkt {
   kategoria: string;
 }
 
-function mapProdukt(row: Record<string, unknown>): Produkt {
+export function mapProdukt(row: Record<string, unknown>): Produkt {
   const cmimi = Number(row.cmimi);
   const sasiaStoqit = Number(row.sasiaStoqit);
 
@@ -39,7 +39,21 @@ export async function lexoProduktet(): Promise<Produkt[]> {
   const rows: Record<string, unknown>[] = await sql`
     SELECT id, emri, pershkrimi, cmimi, sasiastoqit AS "sasiaStoqit", kategoria
     FROM produkte
-    ORDER BY id
+    ORDER BY CASE id
+      WHEN '1' THEN 1
+      WHEN '2' THEN 2
+      WHEN '3' THEN 3
+      WHEN '4' THEN 4
+      WHEN '5' THEN 5
+      WHEN '6' THEN 6
+      WHEN '7' THEN 7
+      WHEN '8' THEN 8
+      WHEN '9' THEN 9
+      WHEN '10' THEN 10
+      WHEN '11' THEN 11
+      WHEN '12' THEN 12
+      ELSE 1000
+    END, id
   `;
 
   return rows.map(mapProdukt);
@@ -61,25 +75,73 @@ export const PRODUKTET: Produkt[] = [
   {
     id: "1",
     emri: "Këndore Torx T25",
-    pershkrimi: "Chave Torx T25 profesionale nga çeliku S2 për punë me precizion të lartë.",
-    cmimi: 3.50,
-    sasiaStoqit: 15,
+    pershkrimi: "Çelës këndor Torx T25 profesional nga çeliku S2 për punë me precizion të lartë.",
+    cmimi: 5.90,
+    sasiaStoqit: 28,
     kategoria: "Vegla Dore",
   },
   {
     id: "2",
     emri: "Set Shraufa Torx M6x20",
-    pershkrimi: "Set me 50 copa shraufa Torx prej çeliku inoks (A2) për profil alumini.",
-    cmimi: 8.20,
-    sasiaStoqit: 8,
+    pershkrimi: "Set me 20 copa shraufa Torx M6 x 20 mm prej çeliku të galvanizuar.",
+    cmimi: 10.50,
+    sasiaStoqit: 34,
     kategoria: "Lidhëse & Shraufa",
   },
   {
     id: "3",
     emri: "Bit Torx T30 Magnetic",
-    pershkrimi: "Bit magnetik Torx T30 për kaçavida elektrike dhe me bateri.",
-    cmimi: 2.10,
-    sasiaStoqit: 0,
+    pershkrimi: "Bit magnetik Torx T30 prej çeliku S2 për kaçavida elektrike dhe me bateri.",
+    cmimi: 3.20,
+    sasiaStoqit: 22,
     kategoria: "Pajisje Elektrike",
+  },
+  {
+    id: "4",
+    emri: "Set Bitash Torx 32 Pjesë",
+    pershkrimi: "Set profesional me 32 bit Torx dhe ndërrime të ndryshme për punime të përditshme.",
+    cmimi: 14.90,
+    sasiaStoqit: 16,
+    kategoria: "Vegla Dore",
+  },
+  {
+    id: "5",
+    emri: "Vida Torx M5x16 — 100 Pjesë",
+    pershkrimi: "Pako me 100 vida Torx M5x16 prej çeliku të galvanizuar.",
+    cmimi: 7.90,
+    sasiaStoqit: 40,
+    kategoria: "Lidhëse & Shraufa",
+  },
+  {
+    id: "6",
+    emri: "Çelës Torx në L T20",
+    pershkrimi: "Çelës anglez Torx T20 me kënd të saktë dhe dorëzim ergonomic.",
+    cmimi: 5.80,
+    sasiaStoqit: 26,
+    kategoria: "Vegla Dore",
+  },
+  {
+    id: "7",
+    emri: "Dorezë Ballkoni e Bardhë",
+    pershkrimi: "Dorezë e bardhë për hapje dhe mbyllje të derës së ballkonit.",
+    cmimi: 4.50,
+    sasiaStoqit: 20,
+    kategoria: "Aksesorë për Dritare",
+  },
+  {
+    id: "8",
+    emri: "Shkumë Soudal",
+    pershkrimi: "Shkumë montimi Soudal për mbushje dhe izolim gjatë punimeve.",
+    cmimi: 6.50,
+    sasiaStoqit: 12,
+    kategoria: "Materiale Montimi",
+  },
+  {
+    id: "9",
+    emri: "Rrip për Bartje të Dritareve",
+    pershkrimi: "Rrip ndihmës për bartjen dhe pozicionimin e dritareve gjatë montimit.",
+    cmimi: 18.00,
+    sasiaStoqit: 5,
+    kategoria: "Pajisje për Montim",
   },
 ];
