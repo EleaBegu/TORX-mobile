@@ -1,22 +1,11 @@
 "use client";
 
-import { upload } from "@vercel/blob/client";
 import { useRef, useState, type ClipboardEvent, type FormEvent } from "react";
 import { shtoProduktNeKatalog } from "@/app/panel/actions";
-
-const llojetEFotove: Record<string, string> = {
-  "image/jpeg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
-};
-
-const madhesiaMaksimale = 4 * 1024 * 1024;
 
 export default function ShtoProduktForm() {
   const fotoInput = useRef<HTMLInputElement>(null);
   const [foto, setFoto] = useState<File | null>(null);
-  const [fotoUrl, setFotoUrl] = useState("");
-  const [dukeNgarkuar, setDukeNgarkuar] = useState(false);
   const [gabimNgarkimi, setGabimNgarkimi] = useState("");
 
   function ngjitFotone(event: ClipboardEvent<HTMLFormElement>) {
@@ -29,53 +18,32 @@ export default function ShtoProduktForm() {
     if (!file) return;
 
     event.preventDefault();
+    const transfer = new DataTransfer();
+    transfer.items.add(file);
+    if (fotoInput.current) fotoInput.current.files = transfer.files;
     setFoto(file);
     setGabimNgarkimi("");
   }
 
-  async function ngarkoFotone(event: FormEvent<HTMLFormElement>) {
-    const form = event.currentTarget;
-    if (fotoUrl) return;
+  function kontrolloFoton(event: FormEvent<HTMLFormElement>) {
+    const file = foto ?? fotoInput.current?.files?.[0];
+    if (!file) return;
 
-    const fotoPerNgarkim = foto ?? fotoInput.current?.files?.[0];
-    if (!fotoPerNgarkim) return;
-
-    event.preventDefault();
-    setGabimNgarkimi("");
-
-    const extension = llojetEFotove[fotoPerNgarkim.type];
-    if (!extension) {
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      event.preventDefault();
       setGabimNgarkimi("Fotoja duhet të jetë JPG, PNG ose WebP.");
-      return;
-    }
-    if (fotoPerNgarkim.size > madhesiaMaksimale) {
+    } else if (file.size > 4 * 1024 * 1024) {
+      event.preventDefault();
       setGabimNgarkimi("Fotoja nuk mund të jetë më e madhe se 4 MB.");
-      return;
-    }
-
-    setDukeNgarkuar(true);
-    try {
-      const blob = await upload(`products/product-image.${extension}`, fotoPerNgarkim, {
-        access: "public",
-        handleUploadUrl: "/api/produkte/foto",
-      });
-
-      setFotoUrl(blob.url);
-      setDukeNgarkuar(false);
-      window.requestAnimationFrame(() => form.requestSubmit());
-    } catch (error) {
-      console.error("Product image upload failed:", error);
-      setGabimNgarkimi(
-        error instanceof Error ? error.message : "Fotoja nuk u ngarkua. Provo përsëri.",
-      );
-      setDukeNgarkuar(false);
+    } else {
+      setGabimNgarkimi("");
     }
   }
 
   return (
     <form
       action={shtoProduktNeKatalog}
-      onSubmit={ngarkoFotone}
+      onSubmit={kontrolloFoton}
       onPaste={ngjitFotone}
       style={{ display: "grid", gap: "12px" }}
     >
@@ -105,9 +73,9 @@ export default function ShtoProduktForm() {
         Foto e produktit (opsionale)
         <input
           ref={fotoInput}
+          name="foto"
           type="file"
           accept="image/jpeg,image/png,image/webp"
-          disabled={dukeNgarkuar}
           onChange={(event) => {
             setFoto(event.currentTarget.files?.[0] ?? null);
             setGabimNgarkimi("");
@@ -115,13 +83,14 @@ export default function ShtoProduktForm() {
           style={{ display: "block", marginTop: "4px" }}
         />
       </label>
-      <input type="hidden" name="fotoUrl" value={fotoUrl} readOnly />
       <p style={{ margin: 0, color: "#64748b", fontSize: "13px" }}>
-        Zgjidhe foton ose ngjite këtu me Ctrl+V. JPG, PNG ose WebP, maksimumi 4 MB. Ngarko vetëm foto që ke të drejtë t’i përdorësh.
+        {foto ? `Foto e zgjedhur: ${foto.name}. ` : ""}
+        Zgjidhe foton ose ngjite këtu me Ctrl+V. JPG, PNG ose WebP, maksimumi 4 MB.
+        Ngarko vetëm foto që ke të drejtë t’i përdorësh.
       </p>
       {gabimNgarkimi && <p role="alert" style={{ margin: 0, color: "#b91c1c" }}>{gabimNgarkimi}</p>}
-      <button type="submit" disabled={dukeNgarkuar} style={{ justifySelf: "start", padding: "10px 16px", cursor: dukeNgarkuar ? "wait" : "pointer" }}>
-        {dukeNgarkuar ? "Duke ngarkuar foton…" : "Shto produktin"}
+      <button type="submit" style={{ justifySelf: "start", padding: "10px 16px" }}>
+        Shto produktin
       </button>
     </form>
   );

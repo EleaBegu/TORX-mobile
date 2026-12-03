@@ -88,7 +88,9 @@ export async function krijoProduktin(
   const sasiaStoqit = teDhenat.sasiaStoqit.trim();
   const fotoUrl = teDhenat.fotoUrl.trim();
   let urlFotoje: URL | null = null;
-  if (fotoUrl) {
+  const fotoNeDatabaze =
+    /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/.test(fotoUrl);
+  if (fotoUrl && !fotoNeDatabaze) {
     try {
       urlFotoje = new URL(fotoUrl);
     } catch {
@@ -105,7 +107,8 @@ export async function krijoProduktin(
     pershkrimi.length > 1000 ||
     !/^\d{1,8}(?:\.\d{1,2})?$/.test(cmimi) ||
     !/^\d{1,6}$/.test(sasiaStoqit) ||
-    fotoUrl.length > 500 ||
+    fotoUrl.length > 6 * 1024 * 1024 ||
+    (fotoUrl !== "" && !fotoNeDatabaze && urlFotoje === null) ||
     (urlFotoje !== null &&
       (urlFotoje.protocol !== "https:" ||
         !urlFotoje.hostname.endsWith(".public.blob.vercel-storage.com") ||

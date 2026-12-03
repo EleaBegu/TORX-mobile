@@ -10,17 +10,29 @@ export async function shtoProduktNeKatalog(formData: FormData) {
   const pershkrimi = formData.get("pershkrimi");
   const cmimi = formData.get("cmimi");
   const sasiaStoqit = formData.get("sasiaStoqit");
-  const fotoUrl = formData.get("fotoUrl");
+  const foto = formData.get("foto");
 
   if (
     typeof emri !== "string" ||
     typeof kategoria !== "string" ||
     typeof pershkrimi !== "string" ||
     typeof cmimi !== "string" ||
-    typeof sasiaStoqit !== "string" ||
-    typeof fotoUrl !== "string"
+    typeof sasiaStoqit !== "string"
   ) {
     redirect("/panel?m=produkt_fushe");
+  }
+
+  let fotoUrl = "";
+  if (foto !== null) {
+    if (
+      !(foto instanceof File) ||
+      !["image/jpeg", "image/png", "image/webp"].includes(foto.type) ||
+      foto.size > 4 * 1024 * 1024
+    ) {
+      redirect("/panel?m=produkt_fushe");
+    }
+
+    fotoUrl = `data:${foto.type};base64,${Buffer.from(await foto.arrayBuffer()).toString("base64")}`;
   }
 
   let rezultati: string;
