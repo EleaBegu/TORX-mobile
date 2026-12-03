@@ -46,7 +46,12 @@ const detajetEProduktit: Record<string, string[]> = {
     "Për bashkimin dhe fiksimin e pjesëve të ndryshme",
     "Pakoja me 100 copë është praktike për punë që kërkojnë sasi më të mëdha",
   ],
-  "6": ["Torx T20", "Formë L"],
+  "6": [
+    "Çelës Torx T20 në formë L",
+    "Për shtrëngimin dhe lirimin e vidave me kokë Torx T20",
+    "Forma L mundëson përdorim më të lehtë dhe kapje më të mirë",
+    "Vegël praktike për punime montimi dhe mekanike",
+  ],
   "7": ["Ngjyrë e bardhë", "Për hapjen dhe mbylljen e derës së ballkonit"],
   "8": [
     "Shkumë montimi me bazë poliuretani (PU)",
