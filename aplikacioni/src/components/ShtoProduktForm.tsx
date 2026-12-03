@@ -1,7 +1,7 @@
 "use client";
 
 import { upload } from "@vercel/blob/client";
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type ClipboardEvent, type FormEvent } from "react";
 import { shtoProduktNeKatalog } from "@/app/panel/actions";
 
 const llojetEFotove: Record<string, string> = {
@@ -14,33 +14,48 @@ const madhesiaMaksimale = 4 * 1024 * 1024;
 
 export default function ShtoProduktForm() {
   const fotoInput = useRef<HTMLInputElement>(null);
+  const [foto, setFoto] = useState<File | null>(null);
   const [fotoUrl, setFotoUrl] = useState("");
   const [dukeNgarkuar, setDukeNgarkuar] = useState(false);
   const [gabimNgarkimi, setGabimNgarkimi] = useState("");
+
+  function ngjitFotone(event: ClipboardEvent<HTMLFormElement>) {
+    const item = Array.from(event.clipboardData.items).find((clipboardItem) =>
+      clipboardItem.type.startsWith("image/"),
+    );
+    if (!item) return;
+
+    const file = item.getAsFile();
+    if (!file) return;
+
+    event.preventDefault();
+    setFoto(file);
+    setGabimNgarkimi("");
+  }
 
   async function ngarkoFotone(event: FormEvent<HTMLFormElement>) {
     const form = event.currentTarget;
     if (fotoUrl) return;
 
-    const foto = fotoInput.current?.files?.[0];
-    if (!foto) return;
+    const fotoPerNgarkim = foto ?? fotoInput.current?.files?.[0];
+    if (!fotoPerNgarkim) return;
 
     event.preventDefault();
     setGabimNgarkimi("");
 
-    const extension = llojetEFotove[foto.type];
+    const extension = llojetEFotove[fotoPerNgarkim.type];
     if (!extension) {
       setGabimNgarkimi("Fotoja duhet të jetë JPG, PNG ose WebP.");
       return;
     }
-    if (foto.size > madhesiaMaksimale) {
+    if (fotoPerNgarkim.size > madhesiaMaksimale) {
       setGabimNgarkimi("Fotoja nuk mund të jetë më e madhe se 4 MB.");
       return;
     }
 
     setDukeNgarkuar(true);
     try {
-      const blob = await upload(`products/product-image.${extension}`, foto, {
+      const blob = await upload(`products/product-image.${extension}`, fotoPerNgarkim, {
         access: "public",
         handleUploadUrl: "/api/produkte/foto",
       });
@@ -61,6 +76,7 @@ export default function ShtoProduktForm() {
     <form
       action={shtoProduktNeKatalog}
       onSubmit={ngarkoFotone}
+      onPaste={ngjitFotone}
       style={{ display: "grid", gap: "12px" }}
     >
       <label>
@@ -92,12 +108,16 @@ export default function ShtoProduktForm() {
           type="file"
           accept="image/jpeg,image/png,image/webp"
           disabled={dukeNgarkuar}
+          onChange={(event) => {
+            setFoto(event.currentTarget.files?.[0] ?? null);
+            setGabimNgarkimi("");
+          }}
           style={{ display: "block", marginTop: "4px" }}
         />
       </label>
       <input type="hidden" name="fotoUrl" value={fotoUrl} readOnly />
       <p style={{ margin: 0, color: "#64748b", fontSize: "13px" }}>
-        JPG, PNG ose WebP, maksimumi 4 MB. Ngarko vetëm foto që ke të drejtë t’i përdorësh.
+        Zgjidhe foton ose ngjite këtu me Ctrl+V. JPG, PNG ose WebP, maksimumi 4 MB. Ngarko vetëm foto që ke të drejtë t’i përdorësh.
       </p>
       {gabimNgarkimi && <p role="alert" style={{ margin: 0, color: "#b91c1c" }}>{gabimNgarkimi}</p>}
       <button type="submit" disabled={dukeNgarkuar} style={{ justifySelf: "start", padding: "10px 16px", cursor: dukeNgarkuar ? "wait" : "pointer" }}>
