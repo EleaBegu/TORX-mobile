@@ -15,7 +15,12 @@ interface Props {
 }
 
 const detajetEProduktit: Record<string, string[]> = {
-  "1": ["Torx T25", "Çelik S2", "Për punë me precizion të lartë"],
+  "1": [
+    "Çelës këndor Torx T25 në formë L",
+    "Çelik S2 për qëndrueshmëri dhe rezistencë gjatë punës",
+    "Për shtrëngimin dhe lirimin e vidave T25",
+    "Ndihmon në punë precize dhe në hapësira ku veglat e zakonshme përdoren me vështirësi",
+  ],
   "2": [
     "Set me 20 shraufa Torx, madhësia M6 dhe gjatësia 20 mm",
     "Çelik i galvanizuar që ofron mbrojtje ndaj korrozionit",
