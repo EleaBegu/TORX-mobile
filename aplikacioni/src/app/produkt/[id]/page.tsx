@@ -27,7 +27,13 @@ const detajetEProduktit: Record<string, string[]> = {
     "Për fiksimin dhe montimin e pjesëve të ndryshme",
     "Koka Torx mundëson shtrëngim më të mirë me bitin përkatës",
   ],
-  "3": ["Torx T30", "Majë magnetike", "Çelik S2", "Për kaçavida elektrike dhe me bateri"],
+  "3": [
+    "Bit magnetik Torx T30",
+    "Çelik S2",
+    "Përdoret në kaçavida elektrike ose me bateri",
+    "Maja magnetike ndihmon në mbajtjen e vidës gjatë punës",
+    "Për shtrëngimin dhe lirimin e vidave Torx T30",
+  ],
   "4": [
     "Set me 32 bit Torx",
     "Përmban madhësi të ndryshme; madhësitë e sakta nuk janë të specifikuara në katalog",
