@@ -2,7 +2,6 @@ import Link from "next/link";
 import { profiliIm } from "@/lib/lejet";
 import { lexoProduktet, type Produkt } from "@/lib/produkte";
 import { ruajStokun } from "./actions";
-import KerkesatMenaxherit from "@/components/KerkesatMenaxherit";
 import AuthStatus from "@/components/AuthStatus";
 
 export const dynamic = "force-dynamic";
@@ -93,7 +92,6 @@ export default async function PanelPage({ searchParams }: Props) {
           Përshëndetje, {profil.emri}. Roli yt është <strong>{profil.roli}</strong>. Vetëm menaxheri i caktuar në databazë mund të ndryshojë stokun.
         </p>
       ) : (
-        <>
         <section aria-label="Ndrysho stokun e produkteve" style={{ display: "grid", gap: "16px" }}>
           {gabimProduktesh ? (
             <p role="alert">{mesazhet.databaza}</p>
@@ -136,8 +134,6 @@ export default async function PanelPage({ searchParams }: Props) {
             </form>
           ))}
         </section>
-        <KerkesatMenaxherit />
-        </>
       )}
     </main>
   );
