@@ -39,7 +39,11 @@ export async function lexoProduktet(): Promise<Produkt[]> {
   const rows: Record<string, unknown>[] = await sql`
     SELECT id, emri, pershkrimi, cmimi, sasiastoqit AS "sasiaStoqit", kategoria
     FROM produkte
-    ORDER BY id::integer
+    ORDER BY
+      CASE WHEN id ~ '^[0-9]+$' THEN 0 ELSE 1 END,
+      CASE WHEN id ~ '^[0-9]+$' THEN length(id) END NULLS LAST,
+      CASE WHEN id ~ '^[0-9]+$' THEN id END NULLS LAST,
+      id
   `;
 
   return rows.map(mapProdukt);

@@ -1,4 +1,5 @@
 import "server-only";
+import { randomUUID } from "node:crypto";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { getSql } from "@/lib/db";
@@ -64,4 +65,51 @@ export async function ndryshoStokun(id: string, sasia: string) {
   `;
 
   return rows.length === 1 ? "ruajtur" : "ndaluar";
+}
+
+export async function krijoProduktin(
+  teDhenat: { emri: string; kategoria: string; pershkrimi: string; cmimi: string; sasiaStoqit: string },
+) {
+  const profil = await profiliIm();
+  if (!profil) return "hyr" as const;
+  if (profil.roli !== "menaxher") return "ndaluar" as const;
+
+  const emri = teDhenat.emri.trim();
+  const kategoria = teDhenat.kategoria.trim();
+  const pershkrimi = teDhenat.pershkrimi.trim();
+  const cmimi = teDhenat.cmimi.trim().replace(",", ".");
+  const sasiaStoqit = teDhenat.sasiaStoqit.trim();
+
+  if (
+    emri.length < 1 ||
+    emri.length > 120 ||
+    kategoria.length < 1 ||
+    kategoria.length > 80 ||
+    pershkrimi.length < 1 ||
+    pershkrimi.length > 1000 ||
+    !/^\d{1,8}(?:\.\d{1,2})?$/.test(cmimi) ||
+    !/^\d{1,6}$/.test(sasiaStoqit)
+  ) {
+    return "fushe" as const;
+  }
+
+  const [pjesaEPlote, pjesaDhjetore = ""] = cmimi.split(".");
+  const cmimiNeCent = Number(pjesaEPlote) * 100 + Number(pjesaDhjetore.padEnd(2, "0"));
+  const id = `p-${randomUUID()}`;
+  const sql = getSql();
+  const rows = await sql`
+    INSERT INTO produkte (id, emri, kategoria, pershkrimi, cmimi, sasiastoqit, menaxher_id)
+    VALUES (
+      ${id},
+      ${emri},
+      ${kategoria},
+      ${pershkrimi},
+      ${cmimiNeCent}::numeric / 100,
+      ${Number(sasiaStoqit)},
+      ${profil.id}
+    )
+    RETURNING id
+  `;
+
+  return rows.length === 1 ? "shtuar" as const : "fushe" as const;
 }

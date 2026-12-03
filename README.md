@@ -22,7 +22,7 @@
    Mos publiko `.env.local` ose vlerat sekrete.
 5. Nis aplikacionin nga `aplikacioni` me `npm run dev`. Hyrja ruan sesionin si JWT.
 
-## Java 5: menaxhimi i stokut
+## Java 5: menaxhimi i produkteve dhe stokut
 
 Ky projekt është katalog i pajisjeve Torx, prandaj Java 5 përshtatet për të menaxhuar stokun e produkteve, jo udhëtime.
 
@@ -35,7 +35,8 @@ Ky projekt është katalog i pajisjeve Torx, prandaj Java 5 përshtatet për të
    UPDATE produkte SET menaxher_id = 'ID_GITHUB' WHERE menaxher_id IS NULL;
    ```
 
-4. Rifresko **Paneli**. Vetëm menaxheri i caktuar mund ta ndryshojë sasinë në stok; kontrolli i sesionit, rolit dhe pronësisë bëhet përsëri në server për çdo ruajtje.
+4. Rifresko **Paneli**. Menaxheri mund të shtojë produkte të reja dhe të ndryshojë stokun e produkteve që i janë caktuar. Kontrolli i sesionit dhe rolit bëhet në server; produkti i ri caktohet automatikisht te menaxheri që e krijon.
+5. Për produkt të ri, plotëso emrin, kategorinë, përshkrimin, çmimin dhe stokun fillestar në panel. ID-ja krijohet automatikisht. Ngarkimi i fotografisë nuk mbështetet ende; produkti shfaqet me fotografinë rezervë derisa t'i shtohet një fotografi në kod.
 
 ## Produkte shtesë
 
