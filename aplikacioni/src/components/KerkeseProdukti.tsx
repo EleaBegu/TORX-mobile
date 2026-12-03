@@ -76,13 +76,7 @@ export default function KerkeseProdukti({
   }
 
   if (!signedIn) {
-    return (
-      <p>
-        <Link href={`/api/auth/signin?callbackUrl=${encodeURIComponent(`/produkt/${produktId}`)}`}>
-          Hyr me GitHub për të kërkuar disponueshmërinë
-        </Link>
-      </p>
-    );
+    return null;
   }
 
   return (
